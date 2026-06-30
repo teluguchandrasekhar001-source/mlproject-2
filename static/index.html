@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Gender Recognition AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-microphone-alt"></i>
+                <h1>Voice Gender Recognition AI</h1>
+            </div>
+            <p class="tagline">Powered by Machine Learning | 98% Accuracy</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Recording Section -->
+            <section class="recording-section">
+                <div class="card">
+                    <h2><i class="fas fa-record-vinyl"></i> Record Your Voice</h2>
+                    <p class="description">Speak for 3-5 seconds to analyze your voice and determine gender</p>
+                    
+                    <!-- Microphone Animation -->
+                    <div class="mic-container" id="micContainer">
+                        <button class="mic-button" id="recordButton">
+                            <i class="fas fa-microphone" id="micIcon"></i>
+                        </button>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring delay-1"></div>
+                        <div class="pulse-ring delay-2"></div>
+                    </div>
+                    
+                    <p class="status-text" id="statusText">Click the microphone to start recording</p>
+                    
+                    <!-- Audio Visualization -->
+                    <canvas id="visualizer" class="visualizer"></canvas>
+                    
+                    <!-- File Upload Option -->
+                    <div class="upload-section">
+                        <p class="or-divider"><span>OR</span></p>
+                        <label for="fileInput" class="upload-button">
+                            <i class="fas fa-upload"></i> Upload Audio File
+                            <input type="file" id="fileInput" accept="audio/*" style="display: none;">
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card result-card">
+                    <h2><i class="fas fa-chart-line"></i> Analysis Results</h2>
+                    
+                    <!-- Gender Result -->
+                    <div class="gender-result" id="genderResult">
+                        <div class="gender-icon" id="genderIcon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 id="genderLabel">Analyzing...</h3>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                        <p class="confidence-text">Confidence: <span id="confidenceValue">0%</span></p>
+                    </div>
+
+                    <!-- Model Information -->
+                    <div class="model-info">
+                        <div class="info-item">
+                            <i class="fas fa-robot"></i>
+                            <span>Model: <strong id="modelName">Random Forest</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Accuracy: <strong id="modelAccuracy">98%</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Processing Time: <strong id="processingTime">< 2s</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Features Toggle -->
+                    <button class="toggle-features" id="toggleFeatures">
+                        <i class="fas fa-chevron-down"></i> View Extracted Features
+                    </button>
+                    
+                    <!-- Features Details (Hidden by default) -->
+                    <div class="features-details" id="featuresDetails" style="display: none;">
+                        <h4>Acoustic Features Extracted:</h4>
+                        <div class="features-grid" id="featuresGrid">
+                            <!-- Features will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Try Again Button -->
+                    <button class="try-again-button" id="tryAgainButton">
+                        <i class="fas fa-redo"></i> Analyze Another Voice
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="tech-stack">
+                <h4>Technology Stack:</h4>
+                <div class="tech-badges">
+                    <span class="badge"><i class="fas fa-brain"></i> Machine Learning</span>
+                    <span class="badge"><i class="fab fa-python"></i> Python</span>
+                    <span class="badge"><i class="fas fa-code"></i> Flask API</span>
+                    <span class="badge"><i class="fas fa-waveform-lines"></i> Librosa</span>
+                </div>
+            </div>
+            <p class="copyright">© 2026 Voice Gender Recognition AI | For Educational Purposes</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Analyzing your voice...</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
