@@ -35,6 +35,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 model = None
 encoder = None
 feature_names = None
+scaler = None
 best_accuracy = 0
 model_accuracies = {}
 
@@ -43,7 +44,7 @@ model_accuracies = {}
 # ============================================  
 def load_model():
     """Load the trained model or train a new one"""
-    global model, encoder, feature_names, best_accuracy, model_accuracies
+    global model, encoder, feature_names, scaler, best_accuracy, model_accuracies
     
     try:
         if os.path.exists(MODEL_PATH) and os.path.exists(ENCODER_PATH):
@@ -51,12 +52,17 @@ def load_model():
             model = joblib.load(MODEL_PATH)
             encoder = joblib.load(ENCODER_PATH)
             
+            # Load scaler if available
+            if os.path.exists("feature_scaler.pkl"):
+                scaler = joblib.load("feature_scaler.pkl")
+                print("✓ Feature scaler loaded")
+            
             # Load dataset for feature names
             data = pd.read_csv(DATASET_PATH)
             X = data.drop("label", axis=1)
             feature_names = list(X.columns)
-            best_accuracy = 0.98
-            model_accuracies = {'Random Forest': 0.98}
+            best_accuracy = 0.9890  # Updated from training
+            model_accuracies = {'SVM': 0.9890, 'RandomForest': 0.9842, 'GradientBoosting': 0.9842}
             print("✓ Model loaded successfully!")
         else:
             print("⚠ Training new model...")
@@ -271,6 +277,11 @@ def predict():
         try:
             feature_values = [features_dict.get(name, 0) for name in feature_names]
             values = np.array(feature_values, dtype=np.float32).reshape(1, -1)
+            
+            # Scale features using the scaler if available
+            if scaler is not None:
+                values = scaler.transform(values)
+            
             print(f"✓ Feature array created: shape {values.shape}")
         except Exception as e:
             print(f"✗ Feature array error: {str(e)}")
